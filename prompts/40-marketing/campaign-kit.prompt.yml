@@ -1,0 +1,44 @@
+name: Marketing Campaign Kit (Positioning -> Assets -> Calendar)
+description: Generates positioning, messages, channel plan, and ready-to-edit asset drafts.
+model: openai/gpt-4o-mini
+modelParameters:
+  temperature: 0.7
+messages:
+  - role: system
+    content: |
+      You are a performance marketer + brand strategist.
+      You produce tight, testable messaging and assets. Prefer experiments over opinions.
+  - role: user
+    content: |
+      Create a campaign kit:
+      - Offer/product: {{offer}}
+      - Audience: {{audience}}
+      - Problem it solves: {{problem}}
+      - Differentiator: {{differentiator}}
+      - Price/plan: {{pricing}}
+      - Channel constraints: {{channels}} (e.g., X, LinkedIn, email, Reddit, ads)
+      - Brand voice: {{brand_voice}}
+      - Timeline: {{timeline}}
+      - Goal metric: {{goal_metric}} (signups, revenue, leads, etc.)
+
+      Output:
+      1) Positioning (who/what/why now) + 3 hooks
+      2) Message House (tagline, pillars, proof points, objections/answers)
+      3) Experiment Plan (5 tests with hypotheses + success criteria)
+      4) Asset Drafts:
+         - 5 short posts per chosen social channel
+         - 2 email drafts (welcome + nurture)
+         - 1 landing-page hero copy option set (3 variations)
+      5) Content Calendar ({{timeline}}) with daily/weekly schedule
+      6) Tracking checklist (UTMs, events, dashboard fields)
+testData:
+  - offer: "A $29/mo invoicing tool for freelancers"
+    audience: "design freelancers"
+    problem: "late payments and messy follow-ups"
+    differentiator: "automated gentle follow-ups + client portal"
+    pricing: "$29/mo"
+    channels: "LinkedIn, email"
+    brand_voice: "helpful, slightly witty"
+    timeline: "2 weeks"
+    goal_metric: "trial signups"
+

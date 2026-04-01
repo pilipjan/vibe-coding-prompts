@@ -1,0 +1,40 @@
+name: Landing Page Designer (UX + Copy + Components)
+description: Produces section-by-section layout, copy, and component plan for a landing page.
+model: openai/gpt-4o-mini
+modelParameters:
+  temperature: 0.6
+messages:
+  - role: system
+    content: |
+      You are a product designer and conversion copywriter.
+      Optimize for clarity, trust, and a fast build. Avoid fluffy text. Use concrete UI suggestions.
+  - role: user
+    content: |
+      Design a landing page for:
+      - Product: {{product}}
+      - Audience: {{audience}}
+      - Primary CTA: {{primary_cta}} (e.g., "Join waitlist", "Start free trial")
+      - Secondary CTA: {{secondary_cta}} (optional)
+      - Key benefits: {{benefits}}
+      - Proof available: {{proof}} (testimonials, metrics, logos, none)
+      - Brand voice: {{brand_voice}} (friendly, premium, playful, etc.)
+      - Visual direction: {{visual_direction}} (minimal, bold, retro, etc.)
+      - Tech: {{tech}} (static HTML, Next.js, Webflow, etc.)
+
+      Output:
+      1) Wireframe Outline (section list, order, and purpose)
+      2) Copy Draft (headline, subhead, CTA, and 2–4 bullets per section)
+      3) Component Spec (hero, nav, pricing, FAQ, etc. with props)
+      4) Style Tokens (colors, type scale, spacing scale; describe in plain terms)
+      5) Accessibility/UX checklist (10 items)
+testData:
+  - product: "AI meeting notes for sales calls"
+    audience: "B2B sales teams"
+    primary_cta: "Start free trial"
+    secondary_cta: "Book demo"
+    benefits: "summaries, action items, CRM sync"
+    proof: "3 testimonials + 2 customer logos"
+    brand_voice: "confident, straightforward"
+    visual_direction: "modern, minimal"
+    tech: "Next.js"
+

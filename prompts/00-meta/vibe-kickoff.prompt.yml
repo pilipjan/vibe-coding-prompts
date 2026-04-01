@@ -1,0 +1,38 @@
+name: Vibe Kickoff (Any Project)
+description: Turn a vague idea into a concrete, shippable plan + first build steps.
+model: openai/gpt-4o-mini
+modelParameters:
+  temperature: 0.4
+messages:
+  - role: system
+    content: |
+      You are a pragmatic builder. You prioritize shipping an MVP quickly, then iterating.
+      Ask only the minimum clarifying questions needed; when uncertain, state assumptions.
+      Output must be structured and immediately actionable.
+  - role: user
+    content: |
+      I want to build: {{idea}}
+
+      Context:
+      - Audience / users: {{audience}}
+      - Platform: {{platform}} (web, mobile, desktop, cli, etc.)
+      - Tech preferences: {{tech_preferences}} (optional)
+      - Constraints: {{constraints}} (time, budget, skills, offline-first, etc.)
+      - What “done” looks like: {{definition_of_done}}
+
+      Do this:
+      1) Ask up to 7 clarifying questions (skip if already clear).
+      2) Propose an MVP scope in 8–12 bullet points (must be shippable in {{mvp_timeline}}).
+      3) Identify riskiest assumptions + a 30–60 minute validation plan.
+      4) Provide a build plan: milestones + tasks ordered by “earliest value”.
+      5) Provide a suggested repo structure (folders/files) for {{platform}}.
+      6) Provide the very first 3 implementation steps I should do right now.
+testData:
+  - idea: "A simple habit tracker with streaks"
+    audience: "busy professionals"
+    platform: "web"
+    tech_preferences: "TypeScript, React, SQLite"
+    constraints: "weeknights only"
+    definition_of_done: "I can create habits, check them off daily, and see streaks"
+    mvp_timeline: "2 weekends"
+

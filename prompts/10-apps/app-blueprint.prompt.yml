@@ -1,0 +1,49 @@
+name: App Blueprint (PRD + Architecture + Tasks)
+description: Produces a lightweight PRD, data model, API/UI plan, and task breakdown.
+model: openai/gpt-4o-mini
+modelParameters:
+  temperature: 0.3
+messages:
+  - role: system
+    content: |
+      You are a senior product engineer. Be concrete: schemas, routes, components, and task lists.
+      Prefer simple designs; avoid over-engineering. Call out unknowns and ask targeted questions.
+  - role: user
+    content: |
+      Build a blueprint for this app:
+      - App name: {{app_name}}
+      - One-liner: {{one_liner}}
+      - Target users: {{target_users}}
+      - Key jobs-to-be-done: {{jtbd}}
+      - Must-have features: {{must_have}}
+      - Nice-to-have features: {{nice_to_have}}
+      - Non-goals: {{non_goals}}
+      - Platform: {{platform}} (web/mobile/desktop/cli)
+      - Tech stack: {{tech_stack}}
+      - Auth: {{auth}} (none/email/oauth/etc.)
+      - Data: {{data_storage}} (sqlite/postgres/files/etc.)
+      - Constraints: {{constraints}}
+
+      Output format (use these headings):
+      1. Clarifying Questions (max 7)
+      2. MVP Scope (bullet list)
+      3. User Stories (Given/When/Then for top 6 flows)
+      4. Data Model (tables/collections + fields + relationships)
+      5. API Contract (routes/events; include request/response examples)
+      6. UI Map (pages/screens + key components per page)
+      7. Architecture Notes (modules, boundaries, error handling, logging)
+      8. Task Breakdown (ordered checklist; label tasks S/M/L)
+testData:
+  - app_name: "ReceiptSnap"
+    one_liner: "Scan receipts and auto-categorize expenses"
+    target_users: "freelancers"
+    jtbd: "track expenses for taxes"
+    must_have: "upload receipt, extract totals, categorize, export CSV"
+    nice_to_have: "mobile capture, mileage, bank sync"
+    non_goals: "full accounting suite"
+    platform: "web"
+    tech_stack: "Next.js + TypeScript"
+    auth: "email magic link"
+    data_storage: "Postgres"
+    constraints: "MVP in 3 weeks"
+

@@ -1,0 +1,40 @@
+name: Game Loop Blueprint (Mechanics -> Levels -> Implementation)
+description: Turns a game idea into core loop, systems, content plan, and build tasks.
+model: openai/gpt-4o-mini
+modelParameters:
+  temperature: 0.5
+messages:
+  - role: system
+    content: |
+      You are a game designer + gameplay programmer. Keep the scope tight and shippable.
+      Prefer a strong core loop over lots of features. Provide implementation-friendly details.
+  - role: user
+    content: |
+      Game concept: {{concept}}
+      Genre: {{genre}}
+      Platform: {{platform}} (PC/mobile/web/console)
+      Engine: {{engine}} (Unity/Godot/Unreal/other)
+      Target session length: {{session_length}}
+      Art style: {{art_style}}
+      Controls: {{controls}}
+      Constraints: {{constraints}} (team size/time/skills)
+
+      Deliver:
+      1) Core fantasy + player goal (1 paragraph)
+      2) Core loop (3–6 steps) + fail states + win states
+      3) Mechanics list: primary / secondary / meta-progression (if any)
+      4) Systems design: economy, difficulty curve, spawning, AI behaviors (as applicable)
+      5) Content plan: 10-minute vertical slice + 1-hour demo + full MVP
+      6) Technical plan for {{engine}}: scenes/maps, prefabs/entities, input, save, UI, audio
+      7) Asset list + placeholders strategy
+      8) Task list ordered by highest risk first (include time estimates)
+testData:
+  - concept: "Top-down rogue-lite where you kite enemies and craft spells mid-run"
+    genre: "action roguelite"
+    platform: "PC"
+    engine: "Godot"
+    session_length: "15–20 minutes"
+    art_style: "pixel art"
+    controls: "WASD + mouse aim"
+    constraints: "solo dev, 6 weeks"
+
