@@ -1,0 +1,13 @@
+---
+description: "Vibe-coding prompt library conventions (YAML prompts + structured outputs)"
+globs:
+  - "prompts/**/*.prompt.yml"
+alwaysApply: false
+---
+
+- This repo is a prompt library. Prompts are stored as `*.prompt.yml` under `prompts/`.
+- When creating a new prompt, include: `name`, `description`, `model`, `modelParameters`, `messages` (system + user), and at least 1 `testData` item.
+- Keep YAML valid (no tabs, consistent indentation). Avoid trailing spaces.
+- In the user message, use `{{variables}}` placeholders and specify an explicit output format (headings + numbered steps).
+- Prefer minimal, surgical edits to existing prompt files.
+
